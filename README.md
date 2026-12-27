@@ -86,9 +86,11 @@ edition keeps the heart of the experience and drops the backend entirely:
   11-click header egg.
 
 **Changed in build 2026.12.27-5 — Gwen's logo goes on the site**
-- The header now shows Gwen's chosen Psalm Reading Club banner (the pastel
-  open-book icon with the name in a clean sans; she picked it over the serif
-  version) in a soft white rounded panel, replacing the typeset title and
+- The header now shows Gwen's finalized Psalm Reading Club banner (the
+  pastel open-book icon, "Psalm" in an italic script serif and "Reading
+  Club" in a clean dark sans; it superseded both the all-serif and the
+  all-sans drafts she was shown first) in a soft white rounded panel,
+  replacing the typeset title and
   the book emoji. The 11-click header egg now lives on the logo itself:
   click the logo 11 times, each click within 2 seconds of the last, to open
   `family.html`. No visible hint, as before.
@@ -99,10 +101,11 @@ edition keeps the heart of the experience and drops the backend entirely:
   base64 as literal text (tested 27 Dec), so no binary can be pushed to the
   branch. The banner (1000px JPEG, ~18 KB) and the favicon are therefore
   embedded in the pages as data URIs. The prepared files (`logo.jpg`,
-  `favicon.png`, `apple-touch-icon.png`, generated from the sans banner)
+  `favicon.png`, `apple-touch-icon.png`, generated from the finalized banner)
   sit in this folder locally; if a binary route ever opens, swap the data
   URIs for file references and add the apple-touch-icon link (iOS ignores
-  data-URI touch icons, so that link is deliberately not shipped).
+  data-URI touch icons, so that link is deliberately not shipped). The
+  finalized banner source is `psalm-reading-club-logo-final.jpg`.
 
 **Dropped**
 - Accounts / Firebase Auth
