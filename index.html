@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psalm Reading Club - A Space for Reflection</title>
+<meta name="description" content="A private, personal space for spiritual reflection and contemplative prayer. Hold to find today's passage.">
+<style>
+  :root{
+    --background: hsl(260 60% 98%);
+    --foreground: hsl(260 20% 30%);
+    --card: hsl(260 60% 96%);
+    --primary: hsl(210 70% 65%);
+    --primary-foreground: hsl(210 40% 98%);
+    --accent: hsl(267 51% 47%);
+    --muted-foreground: hsl(260 15% 50%);
+    --border: hsl(260 40% 88%);
+    --radius: 0.8rem;
+  }
+  *{box-sizing:border-box;border-color:var(--border);}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--background);
+    color:var(--foreground);
+    font-family:"Literata", Georgia, "Times New Roman", serif;
+    min-height:100svh;
+    display:flex;flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg-sky{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, hsl(267 60% 88% / .55), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 85% 10%, hsl(210 80% 85% / .6), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 110%, hsl(300 70% 90% / .5), transparent 60%),
+      linear-gradient(180deg, hsl(260 60% 97%), hsl(255 55% 94%));
+  }
+  .font-headline{font-family:"Belleza", "Avenir Next", "Segoe UI", system-ui, sans-serif;letter-spacing:.02em;}
+  .font-calligraphy{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;}
+  header.site{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 1.25rem;max-width:72rem;margin:0 auto;width:100%;
+  }
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;}
+  .logo .mark{
+    width:2.4rem;height:2.4rem;border-radius:9999px;
+    background:var(--primary);color:var(--primary-foreground);
+    display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+    box-shadow:0 4px 14px hsl(210 70% 65% / .45);
+  }
+  nav.tabs{display:flex;gap:.5rem;flex-wrap:wrap;}
+  nav.tabs button{
+    font-family:inherit;font-size:1rem;cursor:pointer;
+    background:transparent;border:1px solid transparent;color:var(--foreground);
+    padding:.5rem .9rem;border-radius:9999px;
+  }
+  nav.tabs button.active{background:hsl(260 60% 96%);border-color:var(--border);font-weight:700;}
+  nav.tabs button:hover{border-color:var(--border);}
+  main{flex:1;width:100%;max-width:72rem;margin:0 auto;padding:1rem 1rem 2rem;display:flex;flex-direction:column;align-items:center;}
+  .panel{
+    width:100%;max-width:48rem;background:hsl(260 60% 96% / .72);
+    border:1px solid var(--border);border-radius:1rem;
+    box-shadow:0 20px 45px hsl(260 40% 70% / .25);
+    padding:2rem 1.5rem;text-align:center;
+    background-image:linear-gradient(-45deg, hsl(260 60% 98%), hsl(267 55% 93%), hsl(210 70% 92%), hsl(300 60% 94%));
+    background-size:400% 400%;
+    animation:bg-glow 14s ease infinite;
+  }
+  @keyframes bg-glow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @media(min-width:768px){.panel{padding:3rem;}}
+  .datetime{color:var(--muted-foreground);font-size:1.05rem;min-height:1.6em;}
+  h1.big{font-size:3.4rem;margin:.4rem 0 0;color:var(--primary);line-height:1.1;font-weight:400;}
+  @media(min-width:768px){h1.big{font-size:4.4rem;}}
+  h2.section{font-size:1.8rem;margin:.5rem 0 0;font-weight:400;}
+  .daily-note{color:var(--muted-foreground);margin-top:.75rem;font-size:1rem;}
+  .daily-note strong{color:var(--accent);}
+  .hold-wrap{margin:2rem auto 0;width:13rem;height:13rem;position:relative;display:flex;align-items:center;justify-content:center;}
+  .hold-btn{
+    width:13rem;height:13rem;border-radius:9999px;border:none;cursor:pointer;
+    background:hsl(210 70% 65% / .85);color:var(--primary-foreground);
+    font-size:1.7rem;padding:1rem;box-shadow:0 12px 30px hsl(210 70% 60% / .45);
+    transition:transform .15s ease, background .3s ease;user-select:none;-webkit-user-select:none;touch-action:none;
+  }
+  .hold-btn:hover{background:var(--primary);}
+  .hold-btn.holding{transform:scale(1.05);}
+  .hold-hint{color:var(--muted-foreground);margin-top:1rem;font-size:.95rem;}
+  .passage-card{margin-top:2rem;text-align:center;animation:rise .45s ease;}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .passage-title{font-size:2rem;color:var(--accent);margin:0;}
+  blockquote.verse{font-size:1.45rem;line-height:1.55;margin:1.2rem auto;max-width:36rem;}
+  .full-text{font-size:1.12rem;line-height:1.7;color:hsl(260 20% 30% / .92);max-width:38rem;margin:0 auto;text-align:left;}
+  textarea,input[type=text]{
+    width:100%;font-family:inherit;font-size:1.05rem;color:var(--foreground);
+    background:hsl(0 0% 100% / .65);border:1px solid var(--border);border-radius:var(--radius);
+    padding:.8rem 1rem;
+  }
+  textarea{min-height:7rem;resize:vertical;text-align:left;}
+  .btn{
+    font-family:inherit;font-size:1.05rem;cursor:pointer;border-radius:var(--radius);
+    padding:.8rem 1.4rem;border:1px solid var(--border);background:hsl(0 0% 100% / .7);color:var(--foreground);
+  }
+  .btn.primary{background:var(--primary);border-color:transparent;color:var(--primary-foreground);font-weight:700;}
+  .btn.primary:hover{background:hsl(210 70% 58%);}
+  .btn:disabled{opacity:.55;cursor:default;}
+  .row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem;}
+  .saved-note{color:var(--accent);min-height:1.4em;margin-top:.6rem;}
+  .history{width:100%;max-width:48rem;margin-top:2rem;}
+  .history h2{font-weight:400;font-size:1.7rem;text-align:center;}
+  .history-item{
+    background:hsl(260 60% 96% / .72);border:1px solid var(--border);border-radius:1rem;
+    padding:1.1rem 1.25rem;margin-top:1rem;text-align:left;box-shadow:0 8px 22px hsl(260 40% 70% / .18);
+  }
+  .history-item h3{margin:0 0 .25rem;font-size:1.25rem;color:var(--accent);}
+  .history-item .when{color:var(--muted-foreground);font-size:.9rem;}
+  .history-item .ptext{font-style:italic;margin:.5rem 0;line-height:1.55;}
+  .history-item .note{white-space:pre-wrap;line-height:1.6;}
+  .history-item .del{float:right;background:none;border:none;color:var(--muted-foreground);cursor:pointer;font-size:.9rem;text-decoration:underline;}
+  .empty{color:var(--muted-foreground);text-align:center;margin-top:1rem;}
+  /* Gift */
+  .gift-name{font-size:3.6rem;color:var(--primary);margin:.2rem 0 0;line-height:1.15;font-weight:400;}
+  .gift-for{font-size:1.4rem;color:var(--muted-foreground);margin:0;}
+  .gift-brand{border-top:1px solid hsl(210 70% 65% / .3);margin-top:1.5rem;padding-top:1rem;color:var(--muted-foreground);font-size:.95rem;}
+  .gift-brand .brand{font-weight:700;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--foreground);}
+  label.field{display:block;text-align:left;font-size:1.05rem;margin-bottom:.4rem;}
+  footer.site{padding:1.5rem 1rem;text-align:center;color:var(--muted-foreground);}
+  footer.site .gift-cta{margin-bottom:1rem;}
+  .build-stamp{font-size:.78rem;opacity:.75;margin-top:.75rem;font-family:ui-monospace,Menlo,monospace;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<div class="bg-sky" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="logo"><span class="mark" aria-hidden="true">📖</span><span class="font-headline">Psalm Reading Club</span></div>
+  <nav class="tabs" aria-label="Main">
+    <button id="tab-today" class="active" type="button">Today</button>
+    <button id="tab-gift" type="button">Gift a Verse</button>
+    <button id="tab-history" type="button">My Reflections</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TODAY -->
+  <section id="view-today" class="panel">
+    <div class="datetime" id="live-datetime"></div>
+    <h1 class="big font-calligraphy">Daily Reflection</h1>
+    <p class="daily-note" id="daily-note"></p>
+
+    <div id="selector-zone">
+      <h2 class="section font-headline">Find Your Passage for Today</h2>
+      <div class="hold-wrap">
+        <button id="hold-btn" class="hold-btn font-headline" type="button">Hold to Find Passage</button>
+      </div>
+      <p class="hold-hint">Press and hold the circle, then let go when you feel ready.</p>
+    </div>
+
+    <div id="passage-zone" class="passage-card" hidden>
+      <h3 class="passage-title font-headline" id="passage-title"></h3>
+      <blockquote class="verse" id="passage-verse"></blockquote>
+      <p class="full-text" id="passage-full"></p>
+      <div style="margin-top:1.5rem;text-align:left;">
+        <label class="field" for="reflection-note">Your reflection</label>
+        <textarea id="reflection-note" placeholder="Write what this passage stirs in you..."></textarea>
+      </div>
+      <div class="row">
+        <button class="btn" id="reset-btn" type="button">← Find Another</button>
+        <button class="btn primary" id="save-btn" type="button">Save Reflection</button>
+      </div>
+      <p class="saved-note" id="saved-note"></p>
+    </div>
+  </section>
+
+  <!-- GIFT -->
+  <section id="view-gift" class="panel" hidden>
+    <div id="gift-form-zone">
+      <div style="font-size:2.6rem" aria-hidden="true">💝</div>
+      <h2 class="section font-headline" style="font-size:2.2rem;">Gift a Verse</h2>
+      <p style="font-size:1.15rem;color:var(--muted-foreground);max-width:30rem;margin:.6rem auto 0;">
+        Enter a name to receive a personalized scripture, perfect for sharing with someone you care about.
+      </p>
+      <form id="gift-form" style="margin-top:1.5rem;text-align:left;">
+        <label class="field" for="gift-name-input">Recipient's Name</label>
+        <input type="text" id="gift-name-input" placeholder="E.g., Michael, Sarah, David..." maxlength="50" autocomplete="off" style="text-align:center;padding:1rem;">
+        <p id="gift-error" style="color:hsl(0 70% 55%);min-height:1.3em;margin:.4rem 0 0;"></p>
+        <div class="row" style="margin-top:.5rem;">
+          <button class="btn primary" type="submit" style="width:100%;">Find a Verse</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="gift-result-zone" hidden>
+      <p class="gift-for">A verse for</p>
+      <h2 class="gift-name font-calligraphy" id="gift-name-out"></h2>
+      <blockquote class="verse" id="gift-verse-out" style="font-size:1.6rem;"></blockquote>
+      <p class="font-headline" id="gift-ref-out" style="font-size:1.35rem;color:hsl(267 51% 47% / .85);"></p>
+      <div class="row">
+        <button class="btn" id="gift-again-btn" type="button">← Find Another</button>
+        <button class="btn primary" id="gift-copy-btn" type="button">Copy Gift Link</button>
+      </div>
+      <p class="saved-note" id="gift-copied"></p>
+      <div class="gift-brand">
+        <div><span class="brand">PsalmReading.Club</span></div>
+        <div>Screenshot this card to share it!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="history" hidden>
+    <h2 class="font-headline">My Reflections</h2>
+    <div id="history-list"></div>
+    <p class="empty" id="history-empty">No saved reflections yet. Find today's passage and save your first reflection.<br>Reflections are kept only in this browser, on this device.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="gift-cta">
+    <button class="btn" id="footer-gift-btn" type="button">🎁 Gift a Verse to a Friend</button>
+  </div>
+  <p style="font-size:1.1rem;margin:.2rem 0;">Lovingly Dedicated</p>
+  <p style="margin:.2rem 0;">Psalm Reading Club — The answer is in your heart.</p>
+  <p class="build-stamp" id="build-stamp">psalmreads-static · build 2026.12.27-1</p>
+</footer>
+
+<script src="passages.js"></script>
+<script>
+(function(){
+  "use strict";
+  var ALL = window.PASSAGES || [];
+  var GENERIC = ALL.filter(function(p){ return !p.name; });
+  var NAMED = ALL.filter(function(p){ return !!p.name; });
+  var BOOKS = [];
+  GENERIC.concat(NAMED).forEach(function(p){ if(BOOKS.indexOf(p.book)===-1) BOOKS.push(p.book); });
+
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- Live date/time ---------- */
+  function tickClock(){
+    var now = new Date();
+    $('live-datetime').textContent = now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})
+      + ' · ' + now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  }
+  tickClock(); setInterval(tickClock, 15000);
+
+  /* ---------- Daily passage (deterministic by date) ---------- */
+  function dayOfYear(d){
+    var start = new Date(d.getFullYear(),0,0);
+    return Math.floor((d - start) / 86400000);
+  }
+  var today = new Date();
+  var dailyPassage = GENERIC[dayOfYear(today) % GENERIC.length];
+  $('daily-note').innerHTML = 'Today\u2019s passage: <strong></strong>';
+  $('daily-note').querySelector('strong').textContent = dailyPassage.title;
+
+  /* ---------- Tabs ---------- */
+  var views = { today: $('view-today'), gift: $('view-gift'), history: $('view-history') };
+  var tabs = { today: $('tab-today'), gift: $('tab-gift'), history: $('tab-history') };
+  function show(name){
+    Object.keys(views).forEach(function(k){
+      views[k].hidden = (k !== name);
+      tabs[k].classList.toggle('active', k === name);
+    });
+    if(name === 'history') renderHistory();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  tabs.today.addEventListener('click', function(){ show('today'); });
+  tabs.gift.addEventListener('click', function(){ show('gift'); });
+  tabs.history.addEventListener('click', function(){ show('history'); });
+  $('footer-gift-btn').addEventListener('click', function(){ show('gift'); });
+
+  /* ---------- Hold to find ---------- */
+  var shuffled = [], deckIndex = 0;
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  try{
+    var saved = JSON.parse(localStorage.getItem('psalmreads.deck') || 'null');
+    if(saved && Array.isArray(saved.order) && saved.order.length === ALL.length && typeof saved.index === 'number'){
+      shuffled = saved.order.map(function(id){ return ALL.find(function(p){ return p.id===id; }); }).filter(Boolean);
+      deckIndex = Math.min(saved.index, ALL.length-1);
+    }
+  }catch(e){}
+  if(shuffled.length !== ALL.length){ shuffled = shuffle(ALL.slice()); deckIndex = 0; }
+  function persistDeck(){
+    try{ localStorage.setItem('psalmreads.deck', JSON.stringify({order: shuffled.map(function(p){return p.id;}), index: deckIndex})); }catch(e){}
+  }
+
+  var holdBtn = $('hold-btn'), spinTimer = null, tumbling = false, tumbleIdx = 0;
+  var selectedPassage = null;
+
+  function startTumble(e){
+    if(e) e.preventDefault();
+    if(tumbling) return;
+    tumbling = true;
+    holdBtn.classList.add('holding');
+    spinTimer = setInterval(function(){
+      tumbleIdx = (tumbleIdx + 1) % BOOKS.length;
+      holdBtn.textContent = BOOKS[tumbleIdx];
+    }, 150);
+  }
+  function stopTumble(){
+    if(!tumbling) return;
+    tumbling = false;
+    holdBtn.classList.remove('holding');
+    if(spinTimer){ clearInterval(spinTimer); spinTimer = null; }
+    selectedPassage = shuffled[deckIndex];
+    deckIndex++;
+    if(deckIndex >= shuffled.length){ shuffled = shuffle(ALL.slice()); deckIndex = 0; }
+    persistDeck();
+    showPassage(selectedPassage);
+    holdBtn.textContent = 'Hold to Find Passage';
+  }
+  holdBtn.addEventListener('pointerdown', startTumble);
+  holdBtn.addEventListener('pointerup', stopTumble);
+  holdBtn.addEventListener('pointerleave', stopTumble);
+  holdBtn.addEventListener('pointercancel', stopTumble);
+  holdBtn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  function showPassage(p){
+    $('passage-title').textContent = p.title;
+    $('passage-verse').textContent = '\u201C' + (p.text || p.verse) + '\u201D';
+    $('passage-full').textContent = p.fullText || '';
+    $('reflection-note').value = '';
+    $('saved-note').textContent = '';
+    $('selector-zone').hidden = true;
+    $('passage-zone').hidden = false;
+  }
+  $('reset-btn').addEventListener('click', function(){
+    selectedPassage = null;
+    $('passage-zone').hidden = true;
+    $('selector-zone').hidden = false;
+  });
+
+  /* ---------- Reflections (localStorage only) ---------- */
+  var LS_KEY = 'psalmreads.reflections';
+  function loadReflections(){
+    try{ var v = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch(e){ return []; }
+  }
+  function saveReflections(list){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(list)); }catch(e){}
+  }
+  $('save-btn').addEventListener('click', function(){
+    if(!selectedPassage) return;
+    var list = loadReflections();
+    list.unshift({
+      id: 'r' + Date.now(),
+      passageTitle: selectedPassage.title,
+      passageText: selectedPassage.fullText || selectedPassage.text || selectedPassage.verse,
+      note: $('reflection-note').value.trim(),
+      createdAt: new Date().toISOString()
+    });
+    saveReflections(list);
+    $('saved-note').textContent = 'Saved to My Reflections, on this device only.';
+  });
+
+  function renderHistory(){
+    var list = loadReflections();
+    var wrap = $('history-list');
+    wrap.innerHTML = '';
+    $('history-empty').hidden = list.length > 0;
+    list.forEach(function(r){
+      var div = document.createElement('div');
+      div.className = 'history-item';
+      var del = document.createElement('button');
+      del.className = 'del'; del.type = 'button'; del.textContent = 'delete';
+      del.addEventListener('click', function(){
+        saveReflections(loadReflections().filter(function(x){ return x.id !== r.id; }));
+        renderHistory();
+      });
+      var h = document.createElement('h3'); h.className = 'font-headline'; h.textContent = r.passageTitle;
+      var when = document.createElement('div'); when.className = 'when';
+      when.textContent = new Date(r.createdAt).toLocaleString(undefined,{dateStyle:'medium', timeStyle:'short'});
+      var pt = document.createElement('p'); pt.className = 'ptext'; pt.textContent = r.passageText;
+      div.appendChild(del); div.appendChild(h); div.appendChild(when); div.appendChild(pt);
+      if(r.note){
+        var n = document.createElement('p'); n.className = 'note'; n.textContent = r.note;
+        div.appendChild(n);
+      }
+      wrap.appendChild(div);
+    });
+  }
+
+  /* ---------- Gift a verse ---------- */
+  function hashName(s){
+    var h = 0;
+    for(var i=0;i<s.length;i++){ h = ((h<<5) - h + s.charCodeAt(i)) | 0; }
+    return Math.abs(h);
+  }
+  function verseForName(rawName){
+    var key = rawName.trim().toLowerCase();
+    for(var i=0;i<NAMED.length;i++){
+      if(NAMED[i].name.toLowerCase() === key){
+        return { verse: NAMED[i].text || NAMED[i].fullText, reference: NAMED[i].title };
+      }
+    }
+    var p = GENERIC[hashName(key) % GENERIC.length];
+    return { verse: p.fullText || p.verse, reference: p.title };
+  }
+  function showGift(name){
+    var res = verseForName(name);
+    $('gift-name-out').textContent = name.trim();
+    $('gift-verse-out').textContent = '\u201C' + res.verse + '\u201D';
+    $('gift-ref-out').textContent = '\u2014 ' + res.reference;
+    $('gift-copied').textContent = '';
+    $('gift-form-zone').hidden = true;
+    $('gift-result-zone').hidden = false;
+  }
+  $('gift-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('gift-name-input').value;
+    if(name.trim().length < 2){ $('gift-error').textContent = 'Please enter a name.'; return; }
+    $('gift-error').textContent = '';
+    showGift(name);
+  });
+  $('gift-again-btn').addEventListener('click', function(){
+    $('gift-result-zone').hidden = true;
+    $('gift-form-zone').hidden = false;
+    $('gift-name-input').value = '';
+    if(history.replaceState) history.replaceState(null,'',location.pathname);
+  });
+  $('gift-copy-btn').addEventListener('click', function(){
+    var name = $('gift-name-out').textContent;
+    var url = location.origin + location.pathname + '?gift=' + encodeURIComponent(name);
+    function done(){ $('gift-copied').textContent = 'Gift link copied. Send it to ' + name + '!'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.prompt('Copy this gift link:', url); });
+    } else {
+      window.prompt('Copy this gift link:', url);
+    }
+  });
+
+  /* Open a shared gift link: ?gift=Name */
+  var giftParam = new URLSearchParams(location.search).get('gift');
+  if(giftParam){ show('gift'); showGift(giftParam); }
+})();
+</script>
+</body>
+</html>
