@@ -40,11 +40,32 @@ edition keeps the heart of the experience and drops the backend entirely:
   button and full-width ask controls on small screens. The clean design
   language of the first static build is kept and refreshed, not copied from
   the year-old original app.
-- Dedication: a placeholder section sits in the page itself, at the bottom
-  (never a pop-up), marked in the HTML. The exact dedication text (family +
-  St Hilda's Church) and the family Easter egg are being recovered from the
-  original repo into `EGGS.md`; the placeholder is replaced with the exact
-  wording when that lands.
+
+**Restored in build 2026.12.27-3 — the original's hidden pieces (`EGGS.md`)**
+- Dedication: the placeholder is replaced with the original footer's exact
+  dedication (recovered verbatim in `EGGS.md` §1): "Lovingly Dedicated —
+  Su Sisters (Patricia, Lily, Daisy, Gracie & Susan); Godparents (James &
+  Maggie Kiong); Special Thanks to Family & Friends", with the three church
+  names (St Hilda's Church, St Peter's Church, St. Michael's Cathedral
+  Basilica) as their original links. It sits in the page, at the bottom,
+  never a pop-up.
+- `family.html`: a static recreation of the original `/family` page,
+  "A Dedication of Names" — the opening prose, "A Mother's Wisdom", then all
+  50 named verses grouped Grandparents (Mama, Kong Kong) first, then
+  Family & Friends, each with its meaning line (the original data carries no
+  meaning text, so the line renders only when one exists) and verse text +
+  reference. The word "Family" in the dedication links here, exactly the
+  original's hidden route; the page links back to `index.html`.
+- Header egg: clicking "Psalm" or "Club" in the header 11 times, each
+  click within 2 seconds of the last, opens `family.html`. The original
+  used 7 clicks and led to sign-in; Gwen set this edition's count to 11,
+  for the 11 apostles, and this edition has no accounts. No visible hint.
+- Credit: "A Loving Child" — the original's author credit — now appears in
+  the footer and in the meta author tag of both pages.
+- Palette: the pages are re-dressed in the original's pastel theme (soft
+  lavender hsl 260 family, primary soft blue 210 70% 65%, accent purple
+  267 51% 47%, pink ring accent 300 70% 70%, radius 0.8rem rounding) while
+  keeping this build's clean mobile-first layout and accessibility.
 
 **Dropped**
 - Accounts / Firebase Auth
@@ -55,4 +76,4 @@ edition keeps the heart of the experience and drops the backend entirely:
 No accounts, no backend, no external calls. Everything runs from static
 files on GitHub Pages.
 
-Build stamp: psalmreads-static · build 2026.12.27-2
+Build stamp: psalmreads-static · build 2026.12.27-3

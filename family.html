@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Dedication of Names - Psalm Reading Club</title>
+<meta name="description" content="A place of quiet reflection, created as a personal gift. Each name here holds a special verse, chosen as a heartfelt prayer for that person.">
+<meta name="author" content="A Loving Child">
+<style>
+  :root{
+    --background: hsl(260 60% 98%);
+    --foreground: hsl(260 20% 30%);
+    --card: hsl(260 60% 96%);
+    --primary: hsl(210 70% 65%);
+    --primary-foreground: hsl(210 40% 98%);
+    --accent: hsl(267 51% 47%);
+    --muted-foreground: hsl(260 15% 50%);
+    --border: hsl(260 40% 88%);
+    --secondary: hsl(260 50% 92%);
+    --muted: hsl(260 50% 92%);
+    --ring: hsl(300 70% 70%);
+    --radius: 0.8rem;
+  }
+  *{box-sizing:border-box;border-color:var(--border);}
+  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--background);
+    color:var(--foreground);
+    font-family:"Literata", Georgia, "Times New Roman", serif;
+    min-height:100svh;
+    display:flex;flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg-sky{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, hsl(267 60% 88% / .55), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 85% 10%, hsl(210 80% 85% / .6), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 110%, hsl(300 70% 90% / .5), transparent 60%),
+      linear-gradient(180deg, hsl(260 60% 97%), hsl(255 55% 94%));
+  }
+  .font-headline{font-family:"Belleza", "Avenir Next", "Segoe UI", system-ui, sans-serif;letter-spacing:.02em;}
+  .font-calligraphy{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;}
+  header.site{
+    display:flex;align-items:center;justify-content:center;
+    padding:1rem 1.25rem;max-width:72rem;margin:0 auto;width:100%;
+  }
+  @media(min-width:640px){header.site{justify-content:flex-start;}}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;}
+  .logo .mark{
+    width:2.4rem;height:2.4rem;border-radius:9999px;
+    background:linear-gradient(135deg, var(--primary), hsl(300 70% 70%));
+    color:var(--primary-foreground);
+    display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+    box-shadow:0 4px 14px hsl(300 70% 70% / .45);
+  }
+  main{flex:1;width:100%;max-width:72rem;margin:0 auto;padding:1rem 1rem 2rem;display:flex;flex-direction:column;align-items:center;}
+  .panel{
+    width:100%;max-width:56rem;background:hsl(260 60% 96% / .72);
+    border:1px solid var(--border);border-radius:calc(var(--radius) * 1.6);
+    box-shadow:0 20px 45px hsl(260 40% 70% / .25);
+    padding:1.6rem 1.1rem;
+    background-image:linear-gradient(-45deg, hsl(260 60% 98%), hsl(267 55% 93%), hsl(210 70% 92%), hsl(300 60% 94%));
+    background-size:400% 400%;
+    animation:bg-glow 14s ease infinite;
+  }
+  @keyframes bg-glow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @media(min-width:768px){.panel{padding:2.5rem;}}
+  .back-link{align-self:flex-start;color:var(--accent);text-decoration:none;font-size:1rem;display:inline-block;margin-bottom:.5rem;min-height:2.75rem;line-height:2.75rem;}
+  .back-link:hover{text-decoration:underline;}
+  h1.page-title{font-size:clamp(2.2rem,9vw,3.2rem);text-align:center;color:var(--primary);font-weight:400;margin:.4rem 0 1rem;line-height:1.15;}
+  .intro{font-size:clamp(1.05rem,4.5vw,1.25rem);line-height:1.65;text-align:center;max-width:40rem;margin:0 auto;}
+  .intro p{margin:.8rem 0;}
+  .wisdom{text-align:center;margin-top:2.2rem;}
+  .wisdom h3{font-size:clamp(1.5rem,6vw,1.9rem);color:var(--accent);font-weight:400;margin:0;}
+  .wisdom blockquote{font-size:clamp(1.25rem,5.5vw,1.55rem);line-height:1.55;color:hsl(260 20% 30% / .85);margin:.7rem auto 0;max-width:38rem;}
+  .name-group{margin-top:3rem;}
+  .name-group h2{font-size:clamp(1.8rem,7vw,2.4rem);text-align:center;color:var(--accent);font-weight:400;margin:0 0 1.4rem;}
+  .entries{display:flex;flex-direction:column;gap:1.4rem;}
+  .name-entry{
+    padding:1.3rem 1.2rem;border-radius:var(--radius);
+    background:hsl(210 70% 65% / .06);border:1px solid hsl(210 70% 65% / .25);
+  }
+  @media(min-width:768px){.name-entry{padding:1.6rem;}}
+  .name-entry h3{font-size:clamp(1.5rem,6vw,1.85rem);color:var(--primary);margin:0;font-weight:400;}
+  .name-entry .meaning{font-style:italic;font-size:1.12rem;color:var(--accent);margin:.3rem 0 0;}
+  .name-entry blockquote{
+    font-size:clamp(1.15rem,5vw,1.35rem);line-height:1.6;color:hsl(260 20% 30% / .88);
+    border-left:4px solid var(--accent);padding-left:1rem;margin:.8rem 0 0;
+  }
+  .name-entry blockquote footer{font-size:1.05rem;margin-top:.5rem;font-style:normal;}
+  footer.site{padding:1.5rem 1rem;text-align:center;color:var(--muted-foreground);width:100%;}
+  .build-stamp{font-size:.78rem;opacity:.75;margin-top:.75rem;font-family:ui-monospace,Menlo,monospace;}
+  .credit{font-size:.95rem;color:var(--muted-foreground);margin-top:1.2rem;}
+  a:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}
+  ::selection{background:hsl(300 70% 70% / .35);}
+  /* Dedication: part of the page, at the bottom. Never a pop-up.
+     Restored verbatim from the original app (see EGGS.md §1). */
+  .dedication{max-width:48rem;margin:2.2rem auto 0;text-align:center;color:var(--muted-foreground);}
+  .dedication .rule{width:3.5rem;height:1px;background:var(--border);margin:0 auto 1.2rem;}
+  .dedication p{line-height:1.6;margin:.25rem auto;max-width:36rem;}
+  .dedication .dedication-lead{color:var(--foreground);font-size:1.25rem;}
+  .dedication .dedication-group{margin-top:1rem;}
+  .dedication .dedication-name{font-size:1.9rem;color:var(--accent);line-height:1.25;}
+  .dedication .dedication-people{font-size:1.12rem;color:var(--foreground);}
+  .dedication .dedication-thanks{font-size:1.55rem;color:var(--accent);line-height:1.3;}
+  .dedication .family-link{color:inherit;text-decoration:none;}
+  .dedication .family-link:hover{text-decoration:underline;}
+  .dedication .church-links{font-size:1.12rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;}
+  @media(min-width:640px){.dedication .church-links{flex-direction:row;justify-content:center;gap:.75rem;}}
+  .dedication .church-links a{color:inherit;text-decoration:underline;transition:color .2s ease;}
+  .dedication .church-links a:hover{color:var(--primary);}
+  .dedication .church-links .dot{display:none;}
+  @media(min-width:640px){.dedication .church-links .dot{display:inline;}}
+  .dedication .dedication-note{font-size:.95rem;margin-top:1.4rem;}
+</style>
+</head>
+<body>
+<div class="bg-sky" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="logo"><span class="mark" aria-hidden="true">📖</span><span class="font-headline"><span id="egg-psalm">Psalm</span> Reading <span id="egg-club">Club</span></span></div>
+</header>
+
+<main>
+  <a class="back-link" href="index.html">&larr; Back to Psalm Reading Club</a>
+  <section class="panel">
+    <h1 class="page-title font-headline">A Dedication of Names</h1>
+    <div class="intro">
+      <p>This is a place of quiet reflection, created as a personal gift. Each name below holds a special verse, chosen as a heartfelt prayer for that person.</p>
+      <p>The main page of this little site offers a space to choose a passage of scripture and share your thoughts. In return, you will receive a gentle, thoughtful response to help guide your reflection. May you find peace and comfort here.</p>
+    </div>
+    <div class="wisdom">
+      <h3 class="font-headline">A Mother's Wisdom</h3>
+      <blockquote>&ldquo;I want to be blind and deaf to what my children do, but it's very hard not to hear and see.&rdquo;</blockquote>
+    </div>
+    <section class="name-group" aria-label="Grandparents">
+      <h2 class="font-headline">Grandparents</h2>
+      <div class="entries">
+      <div class="name-entry">
+        <h3 class="font-headline">Kong Kong</h3>
+        <blockquote>
+          A person finds joy in giving an apt reply—and how good is a timely word!
+          <footer>&mdash; Proverbs 15:23</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Mama</h3>
+        <blockquote>
+          She gets up while it is still night; she provides food for her family...
+          <footer>&mdash; Proverbs 31:15</footer>
+        </blockquote>
+      </div>
+      </div>
+    </section>
+    <section class="name-group" aria-label="Family &amp; Friends">
+      <h2 class="font-headline">Family &amp; Friends</h2>
+      <div class="entries">
+      <div class="name-entry">
+        <h3 class="font-headline">Alessandro</h3>
+        <blockquote>
+          Carry each other’s burdens, and in this way you will fulfill the law of Christ.
+          <footer>&mdash; Galatians 6:2</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Amanda</h3>
+        <blockquote>
+          See what great love the Father has lavished on us, that we should be called children of God!
+          <footer>&mdash; 1 John 3:1</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Andy</h3>
+        <blockquote>
+          Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.
+          <footer>&mdash; Joshua 1:9</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Anthony</h3>
+        <blockquote>
+          But you are a chosen people, a royal priesthood, a holy nation, God’s special possession...
+          <footer>&mdash; 1 Peter 2:9</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Benjamin</h3>
+        <blockquote>
+          Let the beloved of the Lord rest secure in Him, for He shields him all day long...
+          <footer>&mdash; Deuteronomy 33:12</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Brandon</h3>
+        <blockquote>
+          Finally, be strong in the Lord and in His mighty power.
+          <footer>&mdash; Ephesians 6:10</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Carissa-Joy</h3>
+        <blockquote>
+          The joy of the Lord is your strength.
+          <footer>&mdash; Nehemiah 8:10</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Chelsea</h3>
+        <blockquote>
+          Flowers appear on the earth; the season of singing has come...
+          <footer>&mdash; Song of Songs 2:12</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Cheryl-Grace</h3>
+        <blockquote>
+          He has saved us and called us to a holy life—not because of anything we have done but because of His own purpose and grace.
+          <footer>&mdash; 2 Timothy 1:9</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Christine</h3>
+        <blockquote>
+          Therefore, as God’s chosen people, holy and dearly loved, clothe yourselves with compassion, kindness, humility, gentleness and patience.
+          <footer>&mdash; Colossians 3:12</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Christopher</h3>
+        <blockquote>
+          Carry each other’s burdens, and in this way you will fulfill the law of Christ.
+          <footer>&mdash; Galatians 6:2</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Daisy</h3>
+        <blockquote>
+          The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.
+          <footer>&mdash; Genesis 1:12</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Daniel</h3>
+        <blockquote>
+          He reveals deep and hidden things; He knows what lies in darkness, and light dwells with Him.
+          <footer>&mdash; Daniel 2:22</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Darius</h3>
+        <blockquote>
+          And I want you to stress these things, so that those who have trusted in God may be careful to devote themselves to doing what is good.
+          <footer>&mdash; Titus 3:8</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">David</h3>
+        <blockquote>
+          The Lord is my rock, my fortress and my deliverer; my God is my rock, in whom I take refuge.
+          <footer>&mdash; Psalm 18:2</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Derek</h3>
+        <blockquote>
+          Commit to the Lord whatever you do, and he will establish your plans.
+          <footer>&mdash; Proverbs 16:3</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Dianah</h3>
+        <blockquote>
+          I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well.
+          <footer>&mdash; Psalm 139:14</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Esther</h3>
+        <blockquote>
+          Dear friends, let us love one another, for love comes from God.
+          <footer>&mdash; 1 John 4:7</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Gracie</h3>
+        <blockquote>
+          And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.
+          <footer>&mdash; 2 Corinthians 9:8</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Gwendalynn</h3>
+        <blockquote>
+          Praise be to the God and Father of our Lord Jesus Christ, who has blessed us in the heavenly realms with every spiritual blessing in Christ.
+          <footer>&mdash; Ephesians 1:3</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Helen</h3>
+        <blockquote>
+          The Lord is my light and my salvation— whom shall I fear?
+          <footer>&mdash; Psalm 27:1</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Horace</h3>
+        <blockquote>
+          There is a time for everything, and a season for every activity under the heavens.
+          <footer>&mdash; Ecclesiastes 3:1</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Isaac</h3>
+        <blockquote>
+          God has brought me laughter, and everyone who hears about this will laugh with me.
+          <footer>&mdash; Genesis 21:6</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">James</h3>
+        <blockquote>
+          If any of you lacks wisdom, you should ask God, who gives generously to all without finding fault, and it will be given to you.
+          <footer>&mdash; James 1:5</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Jane</h3>
+        <blockquote>
+          Out of his fullness we have all received grace in place of grace already given.
+          <footer>&mdash; John 1:16</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Jeremy</h3>
+        <blockquote>
+          "For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you..."
+          <footer>&mdash; Jeremiah 29:11</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">John</h3>
+        <blockquote>
+          The light shines in the darkness, and the darkness has not overcome it.
+          <footer>&mdash; John 1:5</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">John-David</h3>
+        <blockquote>
+          For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless.
+          <footer>&mdash; Psalm 84:11</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Jonathan</h3>
+        <blockquote>
+          The soul of Jonathan was knit to the soul of David, and Jonathan loved him as his own soul.
+          <footer>&mdash; 1 Samuel 18:1</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Julia</h3>
+        <blockquote>
+          May the God of hope fill you with all joy and peace as you trust in Him...
+          <footer>&mdash; Romans 15:13</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Kelli-Ann</h3>
+        <blockquote>
+          I delight greatly in the Lord; my soul rejoices in my God. For he has clothed me with garments of salvation and arrayed me in a robe of his righteousness.
+          <footer>&mdash; Isaiah 61:10</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Kristel</h3>
+        <blockquote>
+          She speaks with wisdom, and faithful instruction is on her tongue.
+          <footer>&mdash; Proverbs 31:26</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Lawrence</h3>
+        <blockquote>
+          I have fought the good fight, I have finished the race, I have kept the faith.
+          <footer>&mdash; 2 Timothy 4:7</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Leslie</h3>
+        <blockquote>
+          Be on your guard; stand firm in the faith; be courageous; be strong.
+          <footer>&mdash; 1 Corinthians 16:13</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Lily</h3>
+        <blockquote>
+          See how the flowers of the field grow. They do not labor or spin. Yet I tell you that not even Solomon in all his splendor was dressed like one of these.
+          <footer>&mdash; Matthew 6:28-29</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Maggie</h3>
+        <blockquote>
+          Again, the kingdom of heaven is like a merchant looking for fine pearls. When he found one of great value, he went away and sold everything he had and bought it.
+          <footer>&mdash; Matthew 13:45</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Neil</h3>
+        <blockquote>
+          But you, dear friends, by building yourselves up in your most holy faith and praying in the Holy Spirit...
+          <footer>&mdash; Jude 1:20</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Noel</h3>
+        <blockquote>
+          But the angel said to them, "Do not be afraid. I bring you good news that will cause great joy for all the people."
+          <footer>&mdash; Luke 2:10</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Oliver</h3>
+        <blockquote>
+          Turn from evil and do good; seek peace and pursue it.
+          <footer>&mdash; Psalm 34:14</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Pamela</h3>
+        <blockquote>
+          Gracious words are a honeycomb, sweet to the soul and healing to the bones.
+          <footer>&mdash; Proverbs 16:24</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Patricia</h3>
+        <blockquote>
+          Be devoted to one another in love. Honor one another above yourselves.
+          <footer>&mdash; Romans 12:10</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Peter</h3>
+        <blockquote>
+          And I tell you that you are Peter, and on this rock I will build my church, and the gates of Hades will not overcome it.
+          <footer>&mdash; Matthew 16:18</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Sara</h3>
+        <blockquote>
+          Nevertheless, I will bring health and healing to it; I will heal my people and will let them enjoy abundant peace and security.
+          <footer>&mdash; Jeremiah 33:6</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Sarah</h3>
+        <blockquote>
+          I will bless her so that she will be the mother of nations; kings of peoples will come from her.
+          <footer>&mdash; Genesis 17:16</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Stacey</h3>
+        <blockquote>
+          Therefore, my dear brothers and sisters, stand firm. Let nothing move you. Always give yourselves fully to the work of the Lord...
+          <footer>&mdash; 1 Corinthians 15:58</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Stanley</h3>
+        <blockquote>
+          See, I am doing a new thing! Now it springs up; do you not perceive it? I am making a way in the wilderness and streams in the wasteland.
+          <footer>&mdash; Isaiah 43:19</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Suhsan</h3>
+        <blockquote>
+          Your word is a lamp for my feet, a light on my path.
+          <footer>&mdash; Psalm 119:105</footer>
+        </blockquote>
+      </div>
+      <div class="name-entry">
+        <h3 class="font-headline">Susan</h3>
+        <blockquote>
+          He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart.
+          <footer>&mdash; Psalm 91:4</footer>
+        </blockquote>
+      </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="site">
+  <!-- DEDICATION: restored verbatim from the original app's footer
+       (src/components/layout/Footer.tsx; documented in EGGS.md §1).
+       It lives in the page, at the bottom. It must never become a pop-up. -->
+  <section class="dedication" id="dedication" aria-label="Dedication">
+    <div class="rule" aria-hidden="true"></div>
+    <p class="dedication-lead">Lovingly Dedicated</p>
+    <div class="dedication-group">
+      <p class="dedication-name font-calligraphy">Su Sisters</p>
+      <p class="dedication-people">Patricia, Lily, Daisy, Gracie &amp; Susan</p>
+    </div>
+    <div class="dedication-group">
+      <p class="dedication-name font-calligraphy">Godparents</p>
+      <p class="dedication-people">James &amp; Maggie Kiong</p>
+    </div>
+    <div class="dedication-group">
+      <p class="dedication-thanks font-calligraphy">Special Thanks to <a class="family-link" href="family.html">Family</a> &amp; Friends</p>
+      <p class="church-links">
+        <a href="https://share.google/lR5coT376PBWoxNvi" target="_blank" rel="noopener noreferrer">St Hilda's Church</a>
+        <span class="dot" aria-hidden="true">&bull;</span>
+        <a href="https://share.google/w0LvqYapvYgCqytfW" target="_blank" rel="noopener noreferrer">St Peter's Church</a>
+        <span class="dot" aria-hidden="true">&bull;</span>
+        <a href="https://share.google/lMVhQq5KJ7FWRvGCU" target="_blank" rel="noopener noreferrer">St. Michael’s Cathedral Basilica</a>
+      </p>
+    </div>
+    <p class="dedication-note">The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.</p>
+  </section>
+  <p class="credit">A Loving Child</p>
+  <p class="build-stamp">psalmreads-static · build 2026.12.27-3</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* The same hidden door as the main page (EGGS.md §3): click "Psalm" or
+     "Club" in the header 11 times, no more than 2 seconds apart.
+     11 for the 11 apostles, as Gwen set it; the original used 7. */
+  var eggCount = 0, eggLast = 0;
+  function eggClick(){
+    var now = Date.now();
+    eggCount = (now - eggLast > 2000) ? 1 : eggCount + 1;
+    eggLast = now;
+    if(eggCount >= 11){ eggCount = 0; location.href = 'family.html'; }
+  }
+  document.getElementById('egg-psalm').addEventListener('click', eggClick);
+  document.getElementById('egg-club').addEventListener('click', eggClick);
+})();
+</script>
+</body>
+</html>
