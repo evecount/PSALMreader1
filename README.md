@@ -107,6 +107,19 @@ edition keeps the heart of the experience and drops the backend entirely:
   data-URI touch icons, so that link is deliberately not shipped). The
   finalized banner source is `psalm-reading-club-logo-final.jpg`.
 
+**Changed in build 2026.12.27-6 — icon plus live text in the header**
+- Per Gwen's choice, the full banner image in the header is replaced by
+  just the pastel open-book icon beside real HTML text reading "Psalm
+  Reading Club". "Psalm" is set in an italic Georgia serif in the logo's
+  deep purple (#292254); "Reading Club" in a clean dark sans in the logo's
+  slate (#363C56), sampled from `psalm-reading-club-logo-final.jpg`. No
+  external fonts or resources, as everywhere on this site.
+- The 11-click egg now lives on the whole header lockup, icon and text
+  together; same behaviour, no visible hint.
+- The icon is a fresh crop from the finalized banner (`logo-icon.jpg`
+  locally), embedded as a data URI like the other assets. Favicon, Open
+  Graph tags and meta descriptions are unchanged from build -5.
+
 **Dropped**
 - Accounts / Firebase Auth
 - Firestore reflection sync and the leads collection
@@ -116,4 +129,4 @@ edition keeps the heart of the experience and drops the backend entirely:
 No accounts, no backend, no external calls. Everything runs from static
 files on GitHub Pages.
 
-Build stamp: psalmreads-static · build 2026.12.27-5
+Build stamp: psalmreads-static · build 2026.12.27-6
