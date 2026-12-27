@@ -85,6 +85,25 @@ edition keeps the heart of the experience and drops the backend entirely:
   Verse, the no-AI statement, the dedication, the family link and the
   11-click header egg.
 
+**Changed in build 2026.12.27-5 — Gwen's logo goes on the site**
+- The header now shows Gwen's chosen Psalm Reading Club banner (the pastel
+  open-book icon with the name in a clean sans; she picked it over the serif
+  version) in a soft white rounded panel, replacing the typeset title and
+  the book emoji. The 11-click header egg now lives on the logo itself:
+  click the logo 11 times, each click within 2 seconds of the last, to open
+  `family.html`. No visible hint, as before.
+- A favicon cropped from the book icon, Open Graph tags (title, description,
+  image) and a warmer meta description were added to both pages; the old
+  "private, personal space" wording is gone.
+- Asset route: the connector's file tools are text-only and provably store
+  base64 as literal text (tested 27 Dec), so no binary can be pushed to the
+  branch. The banner (1000px JPEG, ~18 KB) and the favicon are therefore
+  embedded in the pages as data URIs. The prepared files (`logo.jpg`,
+  `favicon.png`, `apple-touch-icon.png`, generated from the sans banner)
+  sit in this folder locally; if a binary route ever opens, swap the data
+  URIs for file references and add the apple-touch-icon link (iOS ignores
+  data-URI touch icons, so that link is deliberately not shipped).
+
 **Dropped**
 - Accounts / Firebase Auth
 - Firestore reflection sync and the leads collection
@@ -94,4 +113,4 @@ edition keeps the heart of the experience and drops the backend entirely:
 No accounts, no backend, no external calls. Everything runs from static
 files on GitHub Pages.
 
-Build stamp: psalmreads-static · build 2026.12.27-4
+Build stamp: psalmreads-static · build 2026.12.27-5
