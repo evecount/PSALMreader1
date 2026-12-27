@@ -116,6 +116,18 @@
   .history-item .note{white-space:pre-wrap;line-height:1.6;}
   .history-item .del{float:right;background:none;border:none;color:var(--muted-foreground);cursor:pointer;font-size:.9rem;text-decoration:underline;}
   .empty{color:var(--muted-foreground);text-align:center;margin-top:1rem;}
+  /* Ask */
+  .ask-zone{margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem;}
+  .ask-form{display:flex;gap:.6rem;flex-wrap:wrap;}
+  .ask-form input{flex:1 1 16rem;}
+  .chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;}
+  .chip{
+    font-family:inherit;font-size:.92rem;cursor:pointer;border-radius:9999px;
+    padding:.4rem .8rem;border:1px solid var(--border);background:hsl(0 0% 100% / .6);color:var(--foreground);
+  }
+  .chip:hover{border-color:var(--primary);}
+  .ask-topic{color:var(--muted-foreground);font-size:1.05rem;margin:0;}
+  .ask-topic strong{color:var(--accent);}
   /* Gift */
   .gift-name{font-size:3.6rem;color:var(--primary);margin:.2rem 0 0;line-height:1.15;font-weight:400;}
   .gift-for{font-size:1.4rem;color:var(--muted-foreground);margin:0;}
@@ -125,6 +137,32 @@
   footer.site{padding:1.5rem 1rem;text-align:center;color:var(--muted-foreground);}
   footer.site .gift-cta{margin-bottom:1rem;}
   .build-stamp{font-size:.78rem;opacity:.75;margin-top:.75rem;font-family:ui-monospace,Menlo,monospace;}
+  /* Mobile-first refresh (build 2026.12.27-2): fluid type, a header that
+     stacks and centres on small screens, a thumb-sized hold button, and
+     full-width ask controls until there is room to sit them side by side. */
+  html{scroll-behavior:smooth;}
+  header.site{flex-wrap:wrap;row-gap:.4rem;justify-content:center;text-align:center;}
+  @media(min-width:640px){header.site{justify-content:space-between;text-align:left;}}
+  nav.tabs{justify-content:center;max-width:100%;}
+  nav.tabs button{white-space:nowrap;min-height:2.75rem;}
+  h1.big{font-size:clamp(2.5rem,12vw,4.4rem);}
+  .gift-name{font-size:clamp(2.2rem,10vw,3.6rem);}
+  blockquote.verse{font-size:clamp(1.2rem,5.2vw,1.45rem);}
+  .panel{padding:1.6rem 1.1rem;border-radius:1.25rem;}
+  @media(min-width:768px){.panel{padding:3rem;}}
+  .hold-wrap{width:min(13rem,74vw);height:min(13rem,74vw);}
+  .hold-btn{width:100%;height:100%;font-size:clamp(1.15rem,5.5vw,1.7rem);}
+  .ask-form input{flex:1 1 100%;}
+  .ask-form .btn{width:100%;}
+  @media(min-width:560px){.ask-form input{flex:1 1 16rem;}.ask-form .btn{width:auto;}}
+  .chip{min-height:2.5rem;}
+  .btn{min-height:2.9rem;}
+  button:focus-visible, input:focus-visible, textarea:focus-visible{outline:3px solid var(--primary);outline-offset:2px;}
+  /* Dedication: part of the page, at the bottom. Never a pop-up. */
+  .dedication{max-width:48rem;margin:2.2rem auto 0;text-align:center;color:var(--muted-foreground);}
+  .dedication .rule{width:3.5rem;height:1px;background:var(--border);margin:0 auto 1rem;}
+  .dedication p{font-size:1.02rem;line-height:1.65;margin:.3rem auto;max-width:34rem;}
+  .dedication .dedication-title{color:var(--foreground);font-size:1.15rem;letter-spacing:.05em;margin-bottom:.2rem;}
   [hidden]{display:none !important;}
 </style>
 </head>
@@ -146,6 +184,27 @@
     <div class="datetime" id="live-datetime"></div>
     <h1 class="big font-calligraphy">Daily Reflection</h1>
     <p class="daily-note" id="daily-note"></p>
+
+    <div class="ask-zone">
+      <h2 class="section font-headline">Ask a Question</h2>
+      <p class="daily-note">People read the Bible with a question in their hearts. Ask yours in plain words, and if the answer is on this shelf, it will be brought to you. A reading is never given to the same person twice.</p>
+      <form id="ask-form" class="ask-form" style="margin-top:1rem;">
+        <input type="text" id="ask-input" placeholder="E.g., I feel anxious, I need guidance, it is my birthday..." maxlength="200" autocomplete="off" aria-label="Your question">
+        <button class="btn primary" type="submit">Find a Reading</button>
+      </form>
+      <div class="chips" id="ask-chips"></div>
+      <div id="ask-result" class="passage-card" hidden>
+        <p class="ask-topic" id="ask-topic"></p>
+        <h3 class="passage-title font-headline" id="ask-title"></h3>
+        <blockquote class="verse" id="ask-verse"></blockquote>
+        <p class="full-text" id="ask-full"></p>
+        <p class="saved-note" id="ask-note"></p>
+        <div class="row">
+          <button class="btn" id="ask-again-btn" type="button">← Ask Another</button>
+        </div>
+      </div>
+      <p class="saved-note" id="ask-fallback" hidden></p>
+    </div>
 
     <div id="selector-zone">
       <h2 class="section font-headline">Find Your Passage for Today</h2>
@@ -181,7 +240,7 @@
       </p>
       <form id="gift-form" style="margin-top:1.5rem;text-align:left;">
         <label class="field" for="gift-name-input">Recipient's Name</label>
-        <input type="text" id="gift-name-input" placeholder="E.g., Michael, Sarah, David..." maxlength="50" autocomplete="off" style="text-align:center;padding:1rem;">
+        <input type="text" id="gift-name-input" placeholder="E.g., Michael, Sarah, David, Wei, 伟..." maxlength="50" autocomplete="off" style="text-align:center;padding:1rem;">
         <p id="gift-error" style="color:hsl(0 70% 55%);min-height:1.3em;margin:.4rem 0 0;"></p>
         <div class="row" style="margin-top:.5rem;">
           <button class="btn primary" type="submit" style="width:100%;">Find a Verse</button>
@@ -218,12 +277,22 @@
   <div class="gift-cta">
     <button class="btn" id="footer-gift-btn" type="button">🎁 Gift a Verse to a Friend</button>
   </div>
-  <p style="font-size:1.1rem;margin:.2rem 0;">Lovingly Dedicated</p>
-  <p style="margin:.2rem 0;">Psalm Reading Club — The answer is in your heart.</p>
-  <p class="build-stamp" id="build-stamp">psalmreads-static · build 2026.12.27-1</p>
+  <!-- DEDICATION PLACEHOLDER: the exact dedication text (family + St Hilda's
+       Church) is being recovered from the original repo and documented in
+       EGGS.md. Replace the paragraph text below with the exact wording when
+       EGGS.md lands. The dedication lives in the page, at the bottom.
+       It must never become a pop-up. -->
+  <section class="dedication" id="dedication" aria-label="Dedication">
+    <div class="rule" aria-hidden="true"></div>
+    <p class="dedication-title font-headline">Lovingly Dedicated</p>
+    <p>To family, and to St Hilda&rsquo;s Church, with gratitude.</p>
+    <p>Psalm Reading Club &mdash; The answer is in your heart.</p>
+  </section>
+  <p class="build-stamp" id="build-stamp">psalmreads-static · build 2026.12.27-2</p>
 </footer>
 
 <script src="passages.js"></script>
+<script src="library.js"></script>
 <script>
 (function(){
   "use strict";
@@ -232,6 +301,44 @@
   var NAMED = ALL.filter(function(p){ return !!p.name; });
   var BOOKS = [];
   GENERIC.concat(NAMED).forEach(function(p){ if(BOOKS.indexOf(p.book)===-1) BOOKS.push(p.book); });
+
+  /* ---------- Library: questions, milestones, extra names (zero AI) ---------- */
+  var LIB = window.LIBRARY || { extra:{}, namesEn:[], namesCn:[], questions:[], milestones:[] };
+  var PASSAGE_BY_ID = {};
+  ALL.forEach(function(p){ PASSAGE_BY_ID[p.id] = p; });
+  function resolveReading(id){
+    if(LIB.extra && LIB.extra[id]) return { ref: LIB.extra[id].ref, short: LIB.extra[id].text, full: '' };
+    var p = PASSAGE_BY_ID[id];
+    if(p) return { ref: p.title, short: p.verse, full: p.fullText || '' };
+    return null;
+  }
+
+  /* No-repeat: a reading is served at most once per person, per category.
+     Served ids live in localStorage, so a returning person never receives
+     the same reading twice until that shelf is empty. */
+  var SERVED_KEY = 'psalmreads.served.v1';
+  function loadServed(){
+    try{ var v = JSON.parse(localStorage.getItem(SERVED_KEY) || '{}'); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+    catch(e){ return {}; }
+  }
+  function saveServed(store){
+    try{ localStorage.setItem(SERVED_KEY, JSON.stringify(store)); }catch(e){}
+  }
+  function nextUnserved(key, ids){
+    var store = loadServed();
+    var used = store[key] || [];
+    for(var i=0;i<ids.length;i++){
+      if(used.indexOf(ids[i]) === -1){
+        used.push(ids[i]); store[key] = used; saveServed(store);
+        return ids[i];
+      }
+    }
+    return null;
+  }
+  function unservedRemain(key, ids){
+    var used = loadServed()[key] || [];
+    return ids.some(function(id){ return used.indexOf(id) === -1; });
+  }
 
   function $(id){ return document.getElementById(id); }
 
@@ -389,22 +496,99 @@
     for(var i=0;i<s.length;i++){ h = ((h<<5) - h + s.charCodeAt(i)) | 0; }
     return Math.abs(h);
   }
-  function verseForName(rawName){
-    var key = rawName.trim().toLowerCase();
-    for(var i=0;i<NAMED.length;i++){
-      if(NAMED[i].name.toLowerCase() === key){
-        return { verse: NAMED[i].text || NAMED[i].fullText, reference: NAMED[i].title };
+  /* Match a typed name against the library: English names (exact, then any
+     token), Chinese names by characters (exact, or contained in a fuller
+     name), and Chinese names by pinyin (whole input, then any token).
+     Pinyin matches union every entry sharing that pinyin. Returns the
+     reading ids plus a canonical key so the same person is recognised
+     however they type their name. */
+  function libraryNameMatch(raw){
+    var q = raw.trim();
+    var lower = q.toLowerCase();
+    var ids = [], seen = {}, canon = null, i, n;
+    function addAll(list){ list.forEach(function(id){ if(!seen[id]){ seen[id] = 1; ids.push(id); } }); }
+    for(i=0;i<LIB.namesEn.length;i++){
+      n = LIB.namesEn[i];
+      if(n.name.toLowerCase() === lower){ addAll(n.readings); canon = canon || ('en:' + n.name.toLowerCase()); }
+    }
+    if(!ids.length){
+      var tokens = lower.split(/\s+/);
+      for(i=0;i<LIB.namesEn.length;i++){
+        n = LIB.namesEn[i];
+        if(tokens.indexOf(n.name.toLowerCase()) !== -1){ addAll(n.readings); canon = canon || ('en:' + n.name.toLowerCase()); }
       }
     }
-    var p = GENERIC[hashName(key) % GENERIC.length];
-    return { verse: p.fullText || p.verse, reference: p.title };
+    var cnHit = null;
+    for(i=0;i<LIB.namesCn.length;i++){
+      n = LIB.namesCn[i];
+      if(q.indexOf(n.chars) !== -1 && (!cnHit || n.chars.length > cnHit.chars.length)) cnHit = n;
+    }
+    if(cnHit){
+      addAll(cnHit.readings);
+      canon = 'cn:' + cnHit.chars;
+    } else {
+      var pin = lower.replace(/[^a-z]/g, '');
+      var pinHit = null;
+      if(pin){
+        for(i=0;i<LIB.namesCn.length;i++){
+          if(LIB.namesCn[i].pinyin.toLowerCase() === pin){ pinHit = LIB.namesCn[i]; break; }
+        }
+        if(!pinHit){
+          var toks = lower.split(/[^a-z]+/).filter(Boolean);
+          for(i=0;i<LIB.namesCn.length;i++){
+            if(toks.indexOf(LIB.namesCn[i].pinyin.toLowerCase()) !== -1){ pinHit = LIB.namesCn[i]; break; }
+          }
+        }
+      }
+      if(pinHit){
+        for(i=0;i<LIB.namesCn.length;i++){
+          if(LIB.namesCn[i].pinyin.toLowerCase() === pinHit.pinyin.toLowerCase()) addAll(LIB.namesCn[i].readings);
+        }
+        canon = 'cn:' + pinHit.chars;
+      }
+    }
+    return { ids: ids, canon: canon };
+  }
+  function giftListFor(rawName){
+    var key = rawName.trim().toLowerCase();
+    var list = [], canon = null, i;
+    /* The original 50 named gift verses stay as-is and take precedence. */
+    for(i=0;i<NAMED.length;i++){
+      if(NAMED[i].name.toLowerCase() === key){
+        list.push({ id: 'named:' + NAMED[i].id, verse: NAMED[i].text || NAMED[i].fullText, reference: NAMED[i].title });
+        canon = 'en:' + key;
+      }
+    }
+    var m = libraryNameMatch(rawName);
+    m.ids.forEach(function(id){
+      var r = resolveReading(id);
+      if(r) list.push({ id: id, verse: r.full || r.short, reference: r.ref });
+    });
+    if(!canon) canon = m.canon;
+    return { list: list, canon: canon };
   }
   function showGift(name){
-    var res = verseForName(name);
-    $('gift-name-out').textContent = name.trim();
-    $('gift-verse-out').textContent = '\u201C' + res.verse + '\u201D';
-    $('gift-ref-out').textContent = '\u2014 ' + res.reference;
+    var display = name.trim();
+    var found = giftListFor(name);
+    $('gift-name-out').textContent = display;
     $('gift-copied').textContent = '';
+    if(found.list.length){
+      var ids = found.list.map(function(x){ return x.id; });
+      var pickId = nextUnserved('gift:' + (found.canon || ('name:' + display.toLowerCase())), ids);
+      if(!pickId){
+        $('gift-verse-out').textContent = 'Every verse we have for this name has already been given in this browser. Each one is given only once \u2014 that is the rule of this little library. More readings are being added, so please come back soon.';
+        $('gift-ref-out').textContent = '';
+      } else {
+        var pick = null;
+        found.list.forEach(function(x){ if(x.id === pickId) pick = x; });
+        $('gift-verse-out').textContent = '\u201C' + pick.verse + '\u201D';
+        $('gift-ref-out').textContent = '\u2014 ' + pick.reference;
+      }
+    } else {
+      var p = GENERIC[hashName(display.toLowerCase()) % GENERIC.length];
+      $('gift-verse-out').textContent = '\u201C' + (p.fullText || p.verse) + '\u201D';
+      $('gift-ref-out').textContent = '\u2014 ' + p.title;
+    }
     $('gift-form-zone').hidden = true;
     $('gift-result-zone').hidden = false;
   }
@@ -430,6 +614,85 @@
     } else {
       window.prompt('Copy this gift link:', url);
     }
+  });
+
+  /* ---------- Ask a question (plain keyword matching, no AI) ---------- */
+  var ASK_ENTRIES = [];
+  (LIB.questions || []).forEach(function(e){ ASK_ENTRIES.push({ kind:'q', id:e.id, label:e.q, tags:e.tags || [], readings:e.readings || [] }); });
+  (LIB.milestones || []).forEach(function(e){ ASK_ENTRIES.push({ kind:'m', id:e.id, label:e.q, tags:e.tags || [], readings:e.readings || [] }); });
+
+  function normaliseAsk(s){
+    return ' ' + s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9'\u4e00-\u9fff]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  }
+  function scoreEntry(entry, norm){
+    var sc = 0;
+    entry.tags.forEach(function(t){
+      var tag = ' ' + t.toLowerCase() + ' ';
+      if(norm.indexOf(tag) !== -1) sc += t.split(' ').length + 1;
+    });
+    return sc;
+  }
+  function findEntry(text){
+    var norm = normaliseAsk(text);
+    var best = null, bestScore = 0;
+    ASK_ENTRIES.forEach(function(e){
+      var sc = scoreEntry(e, norm);
+      if(sc > bestScore){ bestScore = sc; best = e; }
+    });
+    if(!best) return null;
+    if(unservedRemain('ask:' + best.kind + ':' + best.id, best.readings)) return { entry: best, exhausted: false };
+    /* Best match is fully served: offer the next best that still has a reading. */
+    var alt = null, altScore = 0;
+    ASK_ENTRIES.forEach(function(e){
+      if(e === best) return;
+      var sc = scoreEntry(e, norm);
+      if(sc > altScore && unservedRemain('ask:' + e.kind + ':' + e.id, e.readings)){ alt = e; altScore = sc; }
+    });
+    if(alt) return { entry: alt, exhausted: false };
+    return { entry: best, exhausted: true };
+  }
+  function submitAsk(){
+    var text = $('ask-input').value.trim();
+    $('ask-result').hidden = true;
+    $('ask-fallback').hidden = true;
+    var res = text ? findEntry(text) : null;
+    if(!res){
+      $('ask-fallback').textContent = 'I could not match that to a reading yet. This library is small and finite on purpose. Try a few plain words \u2014 anxious, grief, guidance, hope \u2014 tap one of the questions above, or hold the circle below and let a passage find you.';
+      $('ask-fallback').hidden = false;
+      return;
+    }
+    var e = res.entry;
+    if(res.exhausted){
+      $('ask-fallback').textContent = 'You have already received every reading we have for \u201C' + e.label + '\u201D. Each reading is given only once \u2014 that is the rule of this little library. The shelf is still growing, so please come back soon, or hold the circle below.';
+      $('ask-fallback').hidden = false;
+      return;
+    }
+    var id = nextUnserved('ask:' + e.kind + ':' + e.id, e.readings);
+    var r = id ? resolveReading(id) : null;
+    if(!r){
+      $('ask-fallback').textContent = 'You have already received every reading we have for this question. Please come back soon \u2014 more are being added.';
+      $('ask-fallback').hidden = false;
+      return;
+    }
+    $('ask-topic').innerHTML = 'For your question: <strong></strong>';
+    $('ask-topic').querySelector('strong').textContent = e.label;
+    $('ask-title').textContent = r.ref;
+    $('ask-verse').textContent = '\u201C' + r.short + '\u201D';
+    $('ask-full').textContent = (r.full && r.full !== r.short) ? r.full : '';
+    $('ask-note').textContent = 'This reading is given to you once only. Come back with another question any time.';
+    $('ask-result').hidden = false;
+  }
+  $('ask-form').addEventListener('submit', function(ev){ ev.preventDefault(); submitAsk(); });
+  $('ask-again-btn').addEventListener('click', function(){
+    $('ask-result').hidden = true;
+    $('ask-input').value = '';
+    $('ask-input').focus();
+  });
+  ['I feel anxious','I need guidance','I am grieving','It is my birthday','For a new baby','I need healing','For a wedding','I want to thank God'].forEach(function(text){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = text;
+    b.addEventListener('click', function(){ $('ask-input').value = text; submitAsk(); });
+    $('ask-chips').appendChild(b);
   });
 
   /* Open a shared gift link: ?gift=Name */
