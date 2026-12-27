@@ -120,6 +120,22 @@ edition keeps the heart of the experience and drops the backend entirely:
   locally), embedded as a data URI like the other assets. Favicon, Open
   Graph tags and meta descriptions are unchanged from build -5.
 
+**Changed in build 2026.12.27-7 — the book is the hero, and the adversarial fixes**
+- Hero: the turning-pages book (hold-to-find) now opens the page, the first
+  section under the header. The daily passage, Ask a Question and Gift a
+  Verse follow after it. The deck, the no-repeat shelf and every
+  interaction are unchanged; the ask fallbacks now say "hold the book
+  above".
+- No-JavaScript fallback: a `<noscript>` block carries one complete real
+  passage from the corpus (Psalm 23, wording as in the data) plus a kind
+  line that the full readings need JavaScript on, so a visitor with
+  scripts off still meets scripture.
+- Footer wording: the dedication's closing line now reads "The readings
+  are chosen to inspire and comfort...", in place of "The reflections are
+  generated...". The rest of the dedication is verbatim, as before.
+- Page source: the internal build-diary comments are stripped from both
+  pages. The code is clean and quiet.
+
 **Dropped**
 - Accounts / Firebase Auth
 - Firestore reflection sync and the leads collection
@@ -129,4 +145,4 @@ edition keeps the heart of the experience and drops the backend entirely:
 No accounts, no backend, no external calls. Everything runs from static
 files on GitHub Pages.
 
-Build stamp: psalmreads-static · build 2026.12.27-6
+Build stamp: psalmreads-static · build 2026.12.27-7

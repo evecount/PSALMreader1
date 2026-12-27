@@ -103,8 +103,7 @@
   .credit{font-size:.95rem;color:var(--muted-foreground);margin-top:1.2rem;}
   a:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}
   ::selection{background:hsl(300 70% 70% / .35);}
-  /* Dedication: part of the page, at the bottom. Never a pop-up.
-     Restored verbatim from the original app (see EGGS.md §1). */
+  /* Dedication: part of the page, at the bottom. */
   .dedication{max-width:48rem;margin:2.2rem auto 0;text-align:center;color:var(--muted-foreground);}
   .dedication .rule{width:3.5rem;height:1px;background:var(--border);margin:0 auto 1.2rem;}
   .dedication p{line-height:1.6;margin:.25rem auto;max-width:36rem;}
@@ -507,9 +506,7 @@
 </main>
 
 <footer class="site">
-  <!-- DEDICATION: restored verbatim from the original app's footer
-       (src/components/layout/Footer.tsx; documented in EGGS.md §1).
-       It lives in the page, at the bottom. It must never become a pop-up. -->
+  
   <section class="dedication" id="dedication" aria-label="Dedication">
     <div class="rule" aria-hidden="true"></div>
     <p class="dedication-lead">Lovingly Dedicated</p>
@@ -531,18 +528,16 @@
         <a href="https://share.google/lMVhQq5KJ7FWRvGCU" target="_blank" rel="noopener noreferrer">St. Michael’s Cathedral Basilica</a>
       </p>
     </div>
-    <p class="dedication-note">The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.</p>
+    <p class="dedication-note">The readings are chosen to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.</p>
   </section>
   <p class="credit">A Loving Child</p>
-  <p class="build-stamp">psalmreads-static · build 2026.12.27-6</p>
+  <p class="build-stamp">psalmreads-static · build 2026.12.27-7</p>
 </footer>
 
 <script>
 (function(){
   "use strict";
-  /* The same hidden door as the main page (EGGS.md §3): click the header
-     logo 11 times, no more than 2 seconds apart.
-     11 for the 11 apostles, as Gwen set it; the original used 7. */
+  /* Header logo: 11 clicks, no more than 2 seconds apart, opens the family page. */
   var eggCount = 0, eggLast = 0;
   function eggClick(){
     var now = Date.now();

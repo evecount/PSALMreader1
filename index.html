@@ -88,10 +88,7 @@
   .daily-note{color:var(--muted-foreground);margin-top:.75rem;font-size:1rem;}
   .daily-note strong{color:var(--accent);}
   .hold-wrap{margin:2rem auto 0;display:flex;justify-content:center;}
-  /* Hold-to-find is a book, not a wheel (build 2026.12.27-4): while the
-     visitor holds, the leaves of an open book turn; on release the pages
-     settle and the passage is revealed on the open page below. Nothing
-     here spins or tumbles — it should feel like reading, never gambling. */
+  /* Hold-to-find: an open book whose leaves turn while held. */
   .book-btn{
     background:none;border:none;cursor:pointer;color:var(--foreground);
     padding:.5rem .75rem 0;display:flex;flex-direction:column;align-items:center;gap:1.1rem;
@@ -226,9 +223,7 @@
   footer.site{padding:1.5rem 1rem;text-align:center;color:var(--muted-foreground);}
   footer.site .gift-cta{margin-bottom:1rem;}
   .build-stamp{font-size:.78rem;opacity:.75;margin-top:.75rem;font-family:ui-monospace,Menlo,monospace;}
-  /* Mobile-first refresh (build 2026.12.27-2): fluid type, a header that
-     stacks and centres on small screens, a thumb-sized hold button, and
-     full-width ask controls until there is room to sit them side by side. */
+  
   html{scroll-behavior:smooth;}
   header.site{flex-wrap:wrap;row-gap:.4rem;justify-content:center;text-align:center;}
   @media(min-width:640px){header.site{justify-content:space-between;text-align:left;}}
@@ -248,8 +243,7 @@
   .btn{min-height:2.9rem;}
   button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible{outline:3px solid var(--ring);outline-offset:2px;}
   ::selection{background:hsl(300 70% 70% / .35);}
-  /* Dedication: part of the page, at the bottom. Never a pop-up.
-     Restored verbatim from the original app (see EGGS.md §1). */
+  /* Dedication: part of the page, at the bottom. */
   .dedication{max-width:48rem;margin:2.2rem auto 0;text-align:center;color:var(--muted-foreground);}
   .dedication .rule{width:3.5rem;height:1px;background:var(--border);margin:0 auto 1.2rem;}
   .dedication p{line-height:1.6;margin:.25rem auto;max-width:36rem;}
@@ -285,34 +279,20 @@
 </header>
 
 <main>
-  <!-- TODAY -->
+  <noscript>
+    <section class="panel" id="noscript-passage">
+      <h2 class="section font-headline">Psalm 23</h2>
+      <blockquote class="verse">“The Lord is my shepherd; I shall not want.”</blockquote>
+      <p class="full-text">The Lord is my shepherd; I shall not want. He makes me to lie down in green pastures: He leads me beside the still waters. He restores my soul. Yea, though I walk through the valley of the shadow of death, I will fear no evil: for You are with me; Your rod and Your staff they comfort me.</p>
+      <p class="daily-note">The full readings on this page need JavaScript turned on. This passage is here so that you still meet scripture without it.</p>
+    </section>
+  </noscript>
+
+  
   <section id="view-today" class="panel">
-    <div class="datetime" id="live-datetime"></div>
-    <h1 class="big font-calligraphy">Daily Reflection</h1>
-    <p class="daily-note" id="daily-note"></p>
+        <div class="datetime" id="live-datetime"></div>
 
-    <div class="ask-zone">
-      <h2 class="section font-headline">Ask a Question</h2>
-      <p class="daily-note">People read the Bible with a question in their hearts. Ask yours in plain words, and if the answer is on this shelf, it will be brought to you. A reading is never given to the same person twice.</p>
-      <form id="ask-form" class="ask-form" style="margin-top:1rem;">
-        <input type="text" id="ask-input" placeholder="E.g., I feel anxious, I need guidance, it is my birthday..." maxlength="200" autocomplete="off" aria-label="Your question">
-        <button class="btn primary" type="submit">Find a Reading</button>
-      </form>
-      <div class="chips" id="ask-chips"></div>
-      <div id="ask-result" class="passage-card" hidden>
-        <p class="ask-topic" id="ask-topic"></p>
-        <h3 class="passage-title font-headline" id="ask-title"></h3>
-        <blockquote class="verse" id="ask-verse"></blockquote>
-        <p class="full-text" id="ask-full"></p>
-        <p class="saved-note" id="ask-note"></p>
-        <div class="row">
-          <button class="btn" id="ask-again-btn" type="button">← Ask Another</button>
-        </div>
-      </div>
-      <p class="saved-note" id="ask-fallback" hidden></p>
-    </div>
-
-    <div id="selector-zone">
+<div id="selector-zone">
       <h2 class="section font-headline">Find Your Passage for Today</h2>
       <div class="hold-wrap">
         <button id="hold-btn" class="book-btn" type="button" aria-label="Hold to find your passage">
@@ -345,9 +325,33 @@
       </div>
       <p class="saved-note" id="saved-note"></p>
     </div>
-  </section>
+      <h1 class="big font-calligraphy">Daily Reflection</h1>
+    <p class="daily-note" id="daily-note"></p>
 
-  <!-- GIFT -->
+<div class="ask-zone">
+      <h2 class="section font-headline">Ask a Question</h2>
+      <p class="daily-note">People read the Bible with a question in their hearts. Ask yours in plain words, and if the answer is on this shelf, it will be brought to you. A reading is never given to the same person twice.</p>
+      <form id="ask-form" class="ask-form" style="margin-top:1rem;">
+        <input type="text" id="ask-input" placeholder="E.g., I feel anxious, I need guidance, it is my birthday..." maxlength="200" autocomplete="off" aria-label="Your question">
+        <button class="btn primary" type="submit">Find a Reading</button>
+      </form>
+      <div class="chips" id="ask-chips"></div>
+      <div id="ask-result" class="passage-card" hidden>
+        <p class="ask-topic" id="ask-topic"></p>
+        <h3 class="passage-title font-headline" id="ask-title"></h3>
+        <blockquote class="verse" id="ask-verse"></blockquote>
+        <p class="full-text" id="ask-full"></p>
+        <p class="saved-note" id="ask-note"></p>
+        <div class="row">
+          <button class="btn" id="ask-again-btn" type="button">← Ask Another</button>
+        </div>
+      </div>
+      <p class="saved-note" id="ask-fallback" hidden></p>
+    </div>
+
+    </section>
+
+  
   <section id="view-gift" class="panel" hidden>
     <div id="gift-form-zone">
       <div style="font-size:2.6rem" aria-hidden="true">💝</div>
@@ -382,7 +386,7 @@
     </div>
   </section>
 
-  <!-- HISTORY -->
+  
   <section id="view-history" class="history" hidden>
     <h2 class="font-headline">My Reflections</h2>
     <div id="history-list"></div>
@@ -396,11 +400,7 @@
   </div>
   <p class="no-ai-statement" id="no-ai-statement">This page does not use AI. Every verse here comes straight from the Bible, matched by hand and by simple code. It is made for anyone carrying a question, looking for inspiration, or finding their way back to the words.</p>
 
-  <!-- DEDICATION: restored verbatim from the original app's footer
-       (src/components/layout/Footer.tsx; documented in EGGS.md §1).
-       It lives in the page, at the bottom. It must never become a pop-up.
-       The word "Family" below is the original's hidden route to the
-       Dedication of Names page (EGGS.md §2). -->
+  
   <section class="dedication" id="dedication" aria-label="Dedication">
     <div class="rule" aria-hidden="true"></div>
     <p class="dedication-lead">Lovingly Dedicated</p>
@@ -422,10 +422,10 @@
         <a href="https://share.google/lMVhQq5KJ7FWRvGCU" target="_blank" rel="noopener noreferrer">St. Michael’s Cathedral Basilica</a>
       </p>
     </div>
-    <p class="dedication-note">The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.</p>
+    <p class="dedication-note">The readings are chosen to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.</p>
   </section>
   <p class="credit">A Loving Child</p>
-  <p class="build-stamp" id="build-stamp">psalmreads-static · build 2026.12.27-6</p>
+  <p class="build-stamp" id="build-stamp">psalmreads-static · build 2026.12.27-7</p>
 </footer>
 
 <script src="passages.js"></script>
@@ -529,12 +529,8 @@
     try{ localStorage.setItem('psalmreads.deck', JSON.stringify({order: shuffled.map(function(p){return p.id;}), index: deckIndex})); }catch(e){}
   }
 
-  /* Hold-to-find (build 2026.12.27-4): holding turns the pages of an
-     open book (a CSS animation, started by the .holding class); release
-     settles the pages and reveals the passage. The passage itself still
-     comes from the same shuffled, no-repeat deck as always — only the
-     presentation changed. No names tumble; nothing here resembles a
-     slot machine or a wheel. */
+  /* Hold-to-find: holding turns the book's pages; release reveals
+     the passage from the same shuffled, no-repeat deck. */
   var holdBtn = $('hold-btn'), bookEl = $('book'), holding = false;
   var selectedPassage = null;
 
@@ -794,13 +790,13 @@
     $('ask-fallback').hidden = true;
     var res = text ? findEntry(text) : null;
     if(!res){
-      $('ask-fallback').textContent = 'I could not match that to a reading yet. This library is small and finite on purpose. Try a few plain words \u2014 anxious, grief, guidance, hope \u2014 tap one of the questions above, or hold the book below and let a passage find you.';
+      $('ask-fallback').textContent = 'I could not match that to a reading yet. This library is small and finite on purpose. Try a few plain words \u2014 anxious, grief, guidance, hope \u2014 tap one of the questions above, or hold the book above and let a passage find you.';
       $('ask-fallback').hidden = false;
       return;
     }
     var e = res.entry;
     if(res.exhausted){
-      $('ask-fallback').textContent = 'You have already received every reading we have for \u201C' + e.label + '\u201D. Each reading is given only once \u2014 that is the rule of this little library. The shelf is still growing, so please come back soon, or hold the book below.';
+      $('ask-fallback').textContent = 'You have already received every reading we have for \u201C' + e.label + '\u201D. Each reading is given only once \u2014 that is the rule of this little library. The shelf is still growing, so please come back soon, or hold the book above.';
       $('ask-fallback').hidden = false;
       return;
     }
@@ -832,11 +828,8 @@
     $('ask-chips').appendChild(b);
   });
 
-  /* A hidden door, carried over from the original app (EGGS.md §3):
-     click the header logo 11 times, with no more than
-     2 seconds between clicks. The original used 7 clicks and led to the
-     sign-in page; Gwen set this edition's count to 11, for the 11
-     apostles, and with no accounts here it leads to the family page. */
+  /* Header logo: 11 clicks, with no more than 2 seconds between
+     clicks, opens the family page. */
   var eggCount = 0, eggLast = 0;
   function eggClick(){
     var now = Date.now();
