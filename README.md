@@ -164,6 +164,10 @@ edition keeps the heart of the experience and drops the backend entirely:
 - Still zero external resources, still no AI anywhere in the machinery,
   and the dedication, the eggs and the no-repeat shelves are unchanged.
 
+**Build 2026.12.27-9** — index.html only: added the Google Search
+Console verification meta tag to the head (it must stay there
+permanently). family.html remains at build 2026.12.27-8.
+
 **Dropped**
 - Accounts / Firebase Auth
 - Firestore reflection sync and the leads collection
@@ -173,4 +177,4 @@ edition keeps the heart of the experience and drops the backend entirely:
 No accounts, no backend, no external calls. Everything runs from static
 files on GitHub Pages.
 
-Build stamp: psalmreads-static · build 2026.12.27-8
+Build stamp: psalmreads-static · build 2026.12.27-9 (index.html; family.html remains at 2026.12.27-8)
