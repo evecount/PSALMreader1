@@ -136,6 +136,34 @@ edition keeps the heart of the experience and drops the backend entirely:
 - Page source: the internal build-diary comments are stripped from both
   pages. The code is clean and quiet.
 
+**Changed in build 2026.12.27-8 — the SEO pass**
+- Titles: the index is now "Psalm Reading Club | Daily Bible Readings,
+  Psalms and Verses for Your Questions — Psalmreads"; the family page is
+  "A Dedication of Names | Psalm Reading Club", with its own Open Graph
+  title to match.
+- Canonical links on both pages (https://psalmreads.com/ and
+  https://psalmreads.com/family.html), Twitter card tags mirroring the
+  Open Graph tags, and a refined index meta description carrying the
+  substance: daily Bible reading, a reading for the question you are
+  carrying, gift a verse by name, no AI, NIV.
+- Structured data on the index: a WebSite + Organization JSON-LD graph
+  (name "Psalm Reading Club", alternateName "Psalmreads"), and an FAQPage
+  whose ten questions and answers are the library's real question topics
+  with their readings written out, word for word as they appear on the
+  page. Nothing was invented for the schema.
+- Semantics: exactly one h1 on the index, the header lockup's live text
+  ("Psalm Reading Club"); the old panel h1 is now an h2 with the same
+  styling. The book icon carries the alt text "Psalm Reading Club open
+  book".
+- Crawlable substance: a new static section low on the index, "Readings
+  for the moments you are carrying", lists ten of the library's question
+  topics (anxiety, grief, fear, loneliness, forgiveness, guidance,
+  gratitude, peace, courage, a fresh start), each with one complete
+  passage written out in full static HTML from the corpus. It sits above
+  the dedication and leaves the hero, ask and gift flow untouched.
+- Still zero external resources, still no AI anywhere in the machinery,
+  and the dedication, the eggs and the no-repeat shelves are unchanged.
+
 **Dropped**
 - Accounts / Firebase Auth
 - Firestore reflection sync and the leads collection
@@ -145,4 +173,4 @@ edition keeps the heart of the experience and drops the backend entirely:
 No accounts, no backend, no external calls. Everything runs from static
 files on GitHub Pages.
 
-Build stamp: psalmreads-static · build 2026.12.27-7
+Build stamp: psalmreads-static · build 2026.12.27-8
