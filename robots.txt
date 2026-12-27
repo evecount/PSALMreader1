@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://psalmreads.com/sitemap.xml
