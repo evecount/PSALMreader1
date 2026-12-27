@@ -79,17 +79,91 @@
   h2.section{font-size:1.8rem;margin:.5rem 0 0;font-weight:400;}
   .daily-note{color:var(--muted-foreground);margin-top:.75rem;font-size:1rem;}
   .daily-note strong{color:var(--accent);}
-  .hold-wrap{margin:2rem auto 0;width:13rem;height:13rem;position:relative;display:flex;align-items:center;justify-content:center;}
-  .hold-btn{
-    width:13rem;height:13rem;border-radius:9999px;border:none;cursor:pointer;
-    background:linear-gradient(150deg, hsl(210 70% 65%), hsl(267 55% 66%));
-    color:var(--primary-foreground);
-    font-size:1.7rem;padding:1rem;
-    box-shadow:0 12px 30px hsl(210 70% 60% / .45), 0 0 0 6px hsl(300 70% 70% / .22);
-    transition:transform .15s ease, filter .3s ease, box-shadow .3s ease;user-select:none;-webkit-user-select:none;touch-action:none;
+  .hold-wrap{margin:2rem auto 0;display:flex;justify-content:center;}
+  /* Hold-to-find is a book, not a wheel (build 2026.12.27-4): while the
+     visitor holds, the leaves of an open book turn; on release the pages
+     settle and the passage is revealed on the open page below. Nothing
+     here spins or tumbles — it should feel like reading, never gambling. */
+  .book-btn{
+    background:none;border:none;cursor:pointer;color:var(--foreground);
+    padding:.5rem .75rem 0;display:flex;flex-direction:column;align-items:center;gap:1.1rem;
+    border-radius:var(--radius);
+    user-select:none;-webkit-user-select:none;touch-action:none;
   }
-  .hold-btn:hover{filter:brightness(1.06);}
-  .hold-btn.holding{transform:scale(1.05);box-shadow:0 12px 30px hsl(210 70% 60% / .45), 0 0 0 10px hsl(300 70% 70% / .35);}
+  .book{
+    position:relative;display:block;
+    width:min(17rem,80vw);height:10.75rem;
+    perspective:900px;
+    filter:drop-shadow(0 14px 18px hsl(260 40% 60% / .28));
+    transition:transform .25s ease;
+  }
+  .book-btn.holding .book{transform:scale(1.02);}
+  .book-cover{
+    position:absolute;inset:-.45rem -.55rem;z-index:0;
+    background:linear-gradient(135deg, hsl(300 60% 82%), hsl(267 55% 76%));
+    border-radius:1.1rem;
+    box-shadow:inset 0 0 0 1px hsl(300 50% 70% / .5);
+  }
+  .book-page{
+    position:absolute;top:0;height:100%;width:50%;z-index:1;
+    border:1px solid var(--border);
+    background:
+      repeating-linear-gradient(180deg, transparent 0 .95rem, hsl(260 30% 78% / .35) .95rem, hsl(260 30% 78% / .35) calc(.95rem + 1px)),
+      linear-gradient(180deg, hsl(260 60% 99%), hsl(260 55% 95%));
+  }
+  .book-page-left{
+    left:0;border-radius:.9rem .25rem .25rem .9rem;border-right:none;
+    background:
+      linear-gradient(270deg, hsl(260 30% 82% / .55), transparent 22%),
+      repeating-linear-gradient(180deg, transparent 0 .95rem, hsl(260 30% 78% / .35) .95rem, hsl(260 30% 78% / .35) calc(.95rem + 1px)),
+      linear-gradient(180deg, hsl(260 60% 99%), hsl(260 55% 95%));
+  }
+  .book-page-right{
+    right:0;border-radius:.25rem .9rem .9rem .25rem;border-left:none;
+    background:
+      linear-gradient(90deg, hsl(260 30% 82% / .55), transparent 22%),
+      repeating-linear-gradient(180deg, transparent 0 .95rem, hsl(260 30% 78% / .35) .95rem, hsl(260 30% 78% / .35) calc(.95rem + 1px)),
+      linear-gradient(180deg, hsl(260 60% 99%), hsl(260 55% 95%));
+  }
+  .book-leaf{
+    position:absolute;top:0;left:50%;width:50%;height:100%;z-index:2;
+    transform-origin:left center;transform:rotateY(0deg);
+    border:1px solid var(--border);border-left:none;
+    border-radius:.25rem .9rem .9rem .25rem;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 .95rem, hsl(260 30% 78% / .3) .95rem, hsl(260 30% 78% / .3) calc(.95rem + 1px)),
+      linear-gradient(90deg, hsl(260 35% 90%), hsl(260 60% 98%) 30%, hsl(300 55% 95%));
+  }
+  .book.holding .book-leaf{animation:page-turn 1.6s cubic-bezier(.45,.05,.55,.95) infinite;}
+  .book.holding .leaf-2{animation-delay:.53s;}
+  .book.holding .leaf-3{animation-delay:1.06s;}
+  @keyframes page-turn{
+    0%{transform:rotateY(0deg);filter:brightness(1);}
+    50%{filter:brightness(.93);}
+    100%{transform:rotateY(-180deg);filter:brightness(.98);}
+  }
+  .book-spine{
+    position:absolute;top:0;bottom:0;left:50%;width:2px;z-index:3;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg, transparent, hsl(260 30% 68% / .65), transparent);
+    box-shadow:0 0 12px 5px hsl(260 30% 70% / .22);
+  }
+  .hold-label{font-size:1.35rem;color:var(--accent);}
+  .book-btn:hover .hold-label{color:var(--primary);}
+  /* The revealed passage sits on an open page: soft paper with a
+     gentle centre-spine shading, as if the book opened there. */
+  #passage-zone{
+    background:linear-gradient(90deg, hsl(260 60% 99%), hsl(260 45% 94%) 46%, hsl(260 30% 87%) 50%, hsl(260 45% 94%) 54%, hsl(260 60% 99%));
+    border:1px solid var(--border);border-radius:calc(var(--radius) * 1.2);
+    padding:1.75rem 1.25rem 1.5rem;box-shadow:0 12px 26px hsl(260 40% 70% / .2);
+  }
+  @media (prefers-reduced-motion: reduce){
+    /* No turning pages for reduced motion: a still, open book. */
+    .book.holding .book-leaf{animation:none;}
+    .book-btn.holding .book{transform:none;}
+    .panel{animation:none;}
+    .passage-card{animation:none;}
+  }
   .hold-hint{color:var(--muted-foreground);margin-top:1rem;font-size:.95rem;}
   .passage-card{margin-top:2rem;text-align:center;animation:rise .45s ease;}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -157,8 +231,8 @@
   blockquote.verse{font-size:clamp(1.2rem,5.2vw,1.45rem);}
   .panel{padding:1.6rem 1.1rem;border-radius:calc(var(--radius) * 1.6);}
   @media(min-width:768px){.panel{padding:3rem;}}
-  .hold-wrap{width:min(13rem,74vw);height:min(13rem,74vw);}
-  .hold-btn{width:100%;height:100%;font-size:clamp(1.15rem,5.5vw,1.7rem);}
+  .book{width:min(17rem,82vw);height:min(10.75rem,52vw);}
+  .hold-label{font-size:clamp(1.15rem,5.5vw,1.35rem);}
   .ask-form input{flex:1 1 100%;}
   .ask-form .btn{width:100%;}
   @media(min-width:560px){.ask-form input{flex:1 1 16rem;}.ask-form .btn{width:auto;}}
@@ -233,9 +307,20 @@
     <div id="selector-zone">
       <h2 class="section font-headline">Find Your Passage for Today</h2>
       <div class="hold-wrap">
-        <button id="hold-btn" class="hold-btn font-headline" type="button">Hold to Find Passage</button>
+        <button id="hold-btn" class="book-btn" type="button" aria-label="Hold to find your passage">
+          <span class="book" id="book" aria-hidden="true">
+            <span class="book-cover"></span>
+            <span class="book-page book-page-left"></span>
+            <span class="book-page book-page-right"></span>
+            <span class="book-leaf leaf-1"></span>
+            <span class="book-leaf leaf-2"></span>
+            <span class="book-leaf leaf-3"></span>
+            <span class="book-spine"></span>
+          </span>
+          <span class="hold-label font-headline">Hold to Find Passage</span>
+        </button>
       </div>
-      <p class="hold-hint">Press and hold the circle, then let go when you feel ready.</p>
+      <p class="hold-hint">Press and hold the book while its pages turn, then let go when you feel ready.</p>
     </div>
 
     <div id="passage-zone" class="passage-card" hidden>
@@ -332,7 +417,7 @@
     <p class="dedication-note">The reflections are generated to inspire and comfort, and are not a substitute for fellowship or spiritual guidance.</p>
   </section>
   <p class="credit">A Loving Child</p>
-  <p class="build-stamp" id="build-stamp">psalmreads-static · build 2026.12.27-3</p>
+  <p class="build-stamp" id="build-stamp">psalmreads-static · build 2026.12.27-4</p>
 </footer>
 
 <script src="passages.js"></script>
@@ -343,8 +428,6 @@
   var ALL = window.PASSAGES || [];
   var GENERIC = ALL.filter(function(p){ return !p.name; });
   var NAMED = ALL.filter(function(p){ return !!p.name; });
-  var BOOKS = [];
-  GENERIC.concat(NAMED).forEach(function(p){ if(BOOKS.indexOf(p.book)===-1) BOOKS.push(p.book); });
 
   /* ---------- Library: questions, milestones, extra names (zero AI) ---------- */
   var LIB = window.LIBRARY || { extra:{}, namesEn:[], namesCn:[], questions:[], milestones:[] };
@@ -438,35 +521,37 @@
     try{ localStorage.setItem('psalmreads.deck', JSON.stringify({order: shuffled.map(function(p){return p.id;}), index: deckIndex})); }catch(e){}
   }
 
-  var holdBtn = $('hold-btn'), spinTimer = null, tumbling = false, tumbleIdx = 0;
+  /* Hold-to-find (build 2026.12.27-4): holding turns the pages of an
+     open book (a CSS animation, started by the .holding class); release
+     settles the pages and reveals the passage. The passage itself still
+     comes from the same shuffled, no-repeat deck as always — only the
+     presentation changed. No names tumble; nothing here resembles a
+     slot machine or a wheel. */
+  var holdBtn = $('hold-btn'), bookEl = $('book'), holding = false;
   var selectedPassage = null;
 
-  function startTumble(e){
+  function startHold(e){
     if(e) e.preventDefault();
-    if(tumbling) return;
-    tumbling = true;
+    if(holding) return;
+    holding = true;
     holdBtn.classList.add('holding');
-    spinTimer = setInterval(function(){
-      tumbleIdx = (tumbleIdx + 1) % BOOKS.length;
-      holdBtn.textContent = BOOKS[tumbleIdx];
-    }, 150);
+    bookEl.classList.add('holding');
   }
-  function stopTumble(){
-    if(!tumbling) return;
-    tumbling = false;
+  function stopHold(){
+    if(!holding) return;
+    holding = false;
     holdBtn.classList.remove('holding');
-    if(spinTimer){ clearInterval(spinTimer); spinTimer = null; }
+    bookEl.classList.remove('holding');
     selectedPassage = shuffled[deckIndex];
     deckIndex++;
     if(deckIndex >= shuffled.length){ shuffled = shuffle(ALL.slice()); deckIndex = 0; }
     persistDeck();
     showPassage(selectedPassage);
-    holdBtn.textContent = 'Hold to Find Passage';
   }
-  holdBtn.addEventListener('pointerdown', startTumble);
-  holdBtn.addEventListener('pointerup', stopTumble);
-  holdBtn.addEventListener('pointerleave', stopTumble);
-  holdBtn.addEventListener('pointercancel', stopTumble);
+  holdBtn.addEventListener('pointerdown', startHold);
+  holdBtn.addEventListener('pointerup', stopHold);
+  holdBtn.addEventListener('pointerleave', stopHold);
+  holdBtn.addEventListener('pointercancel', stopHold);
   holdBtn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
   function showPassage(p){
@@ -701,13 +786,13 @@
     $('ask-fallback').hidden = true;
     var res = text ? findEntry(text) : null;
     if(!res){
-      $('ask-fallback').textContent = 'I could not match that to a reading yet. This library is small and finite on purpose. Try a few plain words \u2014 anxious, grief, guidance, hope \u2014 tap one of the questions above, or hold the circle below and let a passage find you.';
+      $('ask-fallback').textContent = 'I could not match that to a reading yet. This library is small and finite on purpose. Try a few plain words \u2014 anxious, grief, guidance, hope \u2014 tap one of the questions above, or hold the book below and let a passage find you.';
       $('ask-fallback').hidden = false;
       return;
     }
     var e = res.entry;
     if(res.exhausted){
-      $('ask-fallback').textContent = 'You have already received every reading we have for \u201C' + e.label + '\u201D. Each reading is given only once \u2014 that is the rule of this little library. The shelf is still growing, so please come back soon, or hold the circle below.';
+      $('ask-fallback').textContent = 'You have already received every reading we have for \u201C' + e.label + '\u201D. Each reading is given only once \u2014 that is the rule of this little library. The shelf is still growing, so please come back soon, or hold the book below.';
       $('ask-fallback').hidden = false;
       return;
     }

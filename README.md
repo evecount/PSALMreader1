@@ -9,9 +9,10 @@ edition keeps the heart of the experience and drops the backend entirely:
 **Carried over**
 - Daily passage (deterministic by date) from the original `passages.ts` data —
   all 143 passages, wording unchanged.
-- The hold-to-find interaction: press and hold the circle while book names
-  tumble, release to receive a passage (shuffled deck, position kept in
-  localStorage).
+- The hold-to-find interaction: press and hold, release to receive a
+  passage (shuffled deck, position kept in localStorage). Since build
+  2026.12.27-4 the holding is shown as the turning pages of an open book;
+  builds up to 2026.12.27-3 showed tumbling book names in a circle.
 - Gift a Verse: enter a name and receive a personalized verse card. The 50
   family-name verses from the original data are matched by name; any other
   name gets a deterministic pick from the general passages. Gift links work
@@ -67,6 +68,23 @@ edition keeps the heart of the experience and drops the backend entirely:
   267 51% 47%, pink ring accent 300 70% 70%, radius 0.8rem rounding) while
   keeping this build's clean mobile-first layout and accessibility.
 
+**Changed in build 2026.12.27-4 — the book, not the wheel**
+- Hold-to-find presentation only: Gwen asked that it not look like a bingo
+  machine or anything gambling-like, so the circular button with tumbling
+  book names is gone. While the visitor holds, an open book's leaves turn
+  (a pure CSS animation in the pastel palette, three staggered leaves
+  flipping around the spine). On release the pages settle and the passage
+  is revealed on an "open page" card with a soft centre-spine shading, as
+  if the book opened there.
+- The passage still comes from the same shuffled deck with the same
+  no-repeat shelf in localStorage; selection logic is untouched. The ask
+  fallback copy now says "hold the book below" instead of "the circle".
+- `prefers-reduced-motion`: no page-turning — the book is shown still and
+  open, and the panel/passage animations are stilled too.
+- Everything else is unchanged: daily passage, Ask a Question, Gift a
+  Verse, the no-AI statement, the dedication, the family link and the
+  11-click header egg.
+
 **Dropped**
 - Accounts / Firebase Auth
 - Firestore reflection sync and the leads collection
@@ -76,4 +94,4 @@ edition keeps the heart of the experience and drops the backend entirely:
 No accounts, no backend, no external calls. Everything runs from static
 files on GitHub Pages.
 
-Build stamp: psalmreads-static · build 2026.12.27-3
+Build stamp: psalmreads-static · build 2026.12.27-4
